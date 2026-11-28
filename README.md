@@ -1,16 +1,22 @@
-# React + Vite
+# Ajaia Docs Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run locally
 
-Currently, two official plugins are available:
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env` and set `VITE_API_URL` to the backend URL ending in `/api`.
+3. Start the app with `npm run dev`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Vite reads `.env` when it starts. Restart the dev server after changing it. The `.env` file is private and ignored by Git.
 
-## React Compiler
+## Folder guide
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/app/`: Redux store setup
+- `src/features/`: auth and document state
+- `src/components/`: reusable interface pieces
+- `src/pages/`: login, register, dashboard, editor, and not found pages
+- `src/services/`: backend requests and file import
+- `src/assets/`: images and other local assets
+- `public/`: static files served as-is
+- `src/App.jsx`: page routes
+- `src/main.jsx`: app providers and startup
+- `src/index.css`: global styles

@@ -1,7 +1,7 @@
 import { Bell, LogOut, Search, Share2 } from 'lucide-react'
 
-export default function Header({ user, activeDocument, onShare, onSignOut, search, onSearch }) {
-  const owned = activeDocument?.ownerId === user.id
+export default function Navbar({ user, activeDocument, onShare, onSignOut, search, onSearch }) {
+  const isOwner = activeDocument?.ownerId === user.id
 
   return (
     <header className="app-header">
@@ -9,10 +9,20 @@ export default function Header({ user, activeDocument, onShare, onSignOut, searc
         <div className="brand-mark small"><span>A</span></div>
         <span>Ajaia <strong>Docs</strong></span>
       </div>
-      <label className="header-search"><Search size={17} /><input aria-label="Search documents" placeholder="Search documents..." value={search} onChange={(event) => onSearch(event.target.value)} /></label>
+      <label className="header-search">
+        <Search size={17} />
+        <input
+          aria-label="Search documents"
+          placeholder="Search documents..."
+          value={search}
+          onChange={(event) => onSearch(event.target.value)}
+        />
+      </label>
       <div className="header-actions">
-        <button className="icon-button notification-button" title="Notifications" aria-label="Notifications"><Bell size={18} /></button>
-        {activeDocument && owned && (
+        <button className="icon-button notification-button" title="Notifications" aria-label="Notifications">
+          <Bell size={18} />
+        </button>
+        {activeDocument && isOwner && (
           <button className="outline-button share-button" onClick={onShare}>
             <Share2 size={16} /> <span>Share</span>
           </button>
