@@ -12,7 +12,7 @@ export const restoreSession = createAsyncThunk('auth/restoreSession', async () =
 })
 
 export const signIn = createAsyncThunk('auth/signIn', async (credentials) => {
-  const result = await apiRequest('/auth/login', {
+  const result = await apiRequest('api/auth/login', {
     method: 'POST',
     body: JSON.stringify(credentials),
   })
@@ -21,7 +21,7 @@ export const signIn = createAsyncThunk('auth/signIn', async (credentials) => {
 })
 
 export const signUp = createAsyncThunk('auth/signUp', async (credentials) => {
-  const result = await apiRequest('/auth/register', {
+  const result = await apiRequest('api/auth/register', {
     method: 'POST',
     body: JSON.stringify(credentials),
   })
